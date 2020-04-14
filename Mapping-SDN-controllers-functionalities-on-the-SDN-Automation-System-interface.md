@@ -7,8 +7,7 @@
 |	listFlowTable(self, device):	|	restCall('/wm/staticentrypusher/list/{device}/json', {}, 'GET')	|	restCall('/OF/pretty/', {"method": "get_flow_stats", "params": {"dpid": device}, "id": 0}, 'POST')	|	restCall('/stats/flow/{device}', {}, 'GET')	|
 |	clearFlowTable(self, device):	|	restCall('/wm/staticentrypusher/clear/{device}/json', {}, 'GET')	|	-	|	restCall('/stats/flowentry/clear/{device}', {}, 'DELETE')	|
 |	firewallStatus(self):	|	restCall('/wm/firewall/module/status/json', {}, 'GET')	|	-	|	-	|
-|	firewallSetStatus(self, status):	|	"restCall(/wm/firewall/module/enable/json,{},PUT)
-restCall(/wm/firewall/module/disable/json,{},PUT)"	|	-	|	-	|
+|	firewallSetStatus(self, status):	|	restCall(/wm/firewall/module/enable/json,{},PUT), restCall(/wm/firewall/module/disable/json,{},PUT)	|	-	|	-	|
 |	firewallAddRule(self, data):	|	restCall('/wm/firewall/rules/json', data, 'POST')	|	-	|	-	|
 |	firewallDeleteRule(self, data):	|	restCall('/wm/firewall/rules/json', {'ruleid': data}, 'DELETE')	|	-	|	-	|
 |	firewallClearRules(self):	|	restCall('/wm/firewall/rules/json', {'ruleid': rule['ruleid']}, 'DELETE')	|	-	|	-	|
