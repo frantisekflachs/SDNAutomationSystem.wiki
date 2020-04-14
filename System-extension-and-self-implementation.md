@@ -3,7 +3,7 @@
 ## Virtual network
 ## Topology tests
 # Addition of SDN controller
-`from sdn_controllers.sdnController import SDNController`
+`from sdn_controllers.sdnController import SDNController
 
 `class MySDNController(SDNController):`
 
