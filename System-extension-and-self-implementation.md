@@ -1,5 +1,143 @@
 # New excerice
+Any assignment can be created that will simulate issues related to both classic networks, where the switches work with the control and data layer, as well as with switches communicating with the SDN controller.
+
+
+***
+
 ## Topology template
+Default topology template. This template is loaded in the topology template management window after pressing the Default template button. At the same time, this template can be used to create a new topology by inserting code into a newly created file with the .yaml extension. If the file containing the topology template is located in the `/SDNAutomationSystem/topology_templates_config/` directory, the template will be automatically tagged the next time the system is started.
+
+    ### Topology DESCRIPTION ###
+    topologyDescription:
+    topologyAuthor:
+    topologyVersion:
+    topolofyOFVersion:
+    
+    ### TOPOLOGY SETUP
+    topologyTests:
+    
+    ### VIRTUAL NETWORK SETUP
+    networkTemplate:
+    
+    # Mininet switches
+    networkSetup:
+    
+    ### SDN CONTROLLERS SETUP
+    Floodlight:
+    
+    Onos:
+    
+    Opedaylight:
+    
+    Pox:
+    
+    Ryu:
+    
+    # SDN CONTROLLERS POST CONFIGURATION
+    sdnControllersPostConfig:
+
 ## Virtual network
+Next is a template for creating a new virtual network. At the same time, this template can be used to create a new virtual network by inserting the source code into a newly created file with extensions. If the file containing the virtual network template is located in the `/SDNAutomationSystem/network_templates/` directory, it can be referenced from the topology template.
+
+    from mininet.topo import Topo
+    
+    class MyNetwork(Topo):
+    
+        def build(self):
+    
+            # here define hosts, switches, links and controllers
+            
+            # example:
+            
+            # host1 = self.addHost('h1')
+            # switch1 = self.addSwitch('s1')
+            # self.addLink(host1, switch1)
+            
+    topos = {'mynetwork': (lambda: MyNetwork())}
+
 ## Topology tests
+Next are defined templates for creating tests for practical assignments. Test virtual networks are based on testing primarily network functionalities that are enabled/disabled as a result of configuring the SDN controller or network devices. SDN Controller tests are based on checking the configurations of the SDN Controller itself. To create new tests, it is necessary to use these templates, where each of them implements an abstract class defined by the system model. For SDN controller tests, this is the `SDNControllerTest` class. 
+
+    from topology_tests.controller_tests.sdn_controller_test import SDNControllerTest
+
+
+    class MyTest(SDNControllerTest):
+    
+        def execute(self, params):
+            try:
+                # test code here
+                return True
+            except:
+                return False
+
+For virtual network tests, this is the abstract `NetworkTest` class.
+
+    from topology_tests.network_tests.network_test import NetworkTest
+    
+    
+    class MyTest(NetworkTest):
+    
+        def execute(self, params):
+            try:
+                # test code here
+                return True
+            except:
+                return False
+
+To start using the test, it must be placed in the correct directory.
+`Virtual Network: /SDNAutomationSystem/topology_tests/network_tests/`
+`SDN Controller: /SDNAutomationSystem/topology_tests/controller_tests/`
+
+The last necessary step is to add a reference to the newly implemented test under which the test will be referenced from the template to the test list in the `TestExecutor` class in the `test_executor.py` file. This is the mapping of the test name to the class in which the test is defined.
+
+    from topology_tests.network_tests.my_test import MyTest1
+    from topology_tests.controller_tests.sdn_controller_test import MyTest2
+    
+    
+    class TestExecutor:
+    
+        def __init__(self, SDNController):
+            ...
+            self.implementedTests = {
+                ...
+                'my_test1': MyTest1(),
+                'my_test2': MyTest2()
+            }
+            ...
+
+***
+
 # Addition of SDN controller
+The example shows how to implement the interface for the newly implemented SDN controller. You must use the abstract `SDNController` class. The interfaces for SDN controllers are located in the `/SDNAutomationSystem/sdn_controllers/` directory.
+
+    from sdn_controllers.sdnController import SDNController
+
+
+    class MySDNController(SDNController):
+
+        def run(self, SDNControllerSetup):
+
+        def showSDNControllerGui(self):
+
+        def addFlow(self, data):
+
+        def deleteFlow(self, data):
+
+        def listFlowTable(self, device):
+
+        def clearFlowTable(self, device):
+    
+        ...
+
+The last step is to add a new controller to the list of implemented SDN controllers in `config.py`, as shown below.
+
+    from sdn_controllers.my_sdn_controller import MySDNController
+    
+    ...
+    
+    implementedSDNControllers = {
+        ...
+        'MySDNController': MySDNController
+    }
+        ...
+
