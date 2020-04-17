@@ -1,4 +1,4 @@
-|	SDNAutomationSystem::SDNController	|	SDNController::Floodlight	|	SDNController::POX	|	SDNController::Ryu	|	SDNController::ONOS	|	SDNController::OpenDaylight	|
+|	SDNController	|	SDNController::Floodlight	|	SDNController::POX	|	SDNController::Ryu	|	SDNController::ONOS	|	SDNController::OpenDaylight	|
 |	---	|	---	|	---	|	---	|	---	|	---	|
 |	run(self, SDNControllerSetup):	|	java -jar floodlight.jar	|	pox.py [params]	|	/bin/ryu-manager [params]	|	onos-service start	|	./bin/karaf	|
 |	showSDNControllerGui(self):	|	http://localhost:8080/ui/index.html	|	http://localhost:8000/	|	http://localhost:8080/	|	http://localhost:8181/onos/ui/	|	http://localhost:8181/index.html, http://localhost:9000/	|
