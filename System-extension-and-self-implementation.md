@@ -106,6 +106,7 @@ The last necessary step is to add a reference to the newly implemented test unde
             ...
 
 ## Post configuration
+In the topology template, it is possible to define a link to the configuration script that runs and starts the topology. The post configuration script can be defined as follows: `sdnControllersPostConfig: "topologyXPostConfig"`. The scripts are located in the `post_configurations` directory. After selecting the SDN controller in the GUI and pressing the button to start the topology or start the controller, the selected SDN controller is turned on. Then the post configuration script is executed. The script tries to connect to the controller using the REST API and check its functionality. An example for a post configuration script might be to enable some of the controller's functionality, or insert OpenFlow streams for a specific network device.
 
     from time import sleep
     
