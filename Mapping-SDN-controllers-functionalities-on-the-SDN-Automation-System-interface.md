@@ -12,4 +12,4 @@
 |	firewallDeleteRule(self, data):	|	restCall('/wm/firewall/rules/json', {'ruleid': data}, 'DELETE')	|	-	|	-	|	-	|	-	|
 |	firewallClearRules(self):	|	restCall('/wm/firewall/rules/json', {'ruleid': rule['ruleid']}, 'DELETE')	|	-	|	-	|	-	|	-	|
 |	firewallListRules(self):	|	restCall('/wm/firewall/rules/json', {}, 'GET')	|	-	|	-	|	-	|	-	|
-|	Dokumentace	|	https://floodlight.atlassian.net/wiki/spaces/floodlightcontroller/pages/1343539/Floodlight+REST+API	|	https://noxrepo.github.io/pox-doc/html/	|	https://ryu.readthedocs.io/en/latest/app/ofctl_rest.html	|	https://wiki.onosproject.org/display/ONOS/Appendix+B%3A+REST+API	|	http://localhost:8181/index.html#/yangui/index	|
+|	Dokumentace	|	https://floodlight.atlassian.net/wiki/spaces/floodlightcontroller/pages/1343539/Floodlight+REST+API	|	https://noxrepo.github.io/pox-doc/html/	|	https://ryu.readthedocs.io/en/latest/app/ofctl_rest.html	|	https://wiki.onosproject.org/display/ONOS/Appendix+B%3A+REST+API, http://localhost:8181/onos/v1/docs/	|	http://localhost:8181/index.html#/yangui/index	|
