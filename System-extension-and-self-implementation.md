@@ -124,7 +124,8 @@ In the topology template, it is possible to define a link to the configuration s
             """Execute post configuration"""
     
             try:
-                # try 5 times to get state of SDN Controller, if not running or responding, return False
+                # try 5 times to get state of SDN Controller,
+                #if not running or responding, return False
                 for i in range(0, 5):
     
                     if not sdnc.isRunning():
