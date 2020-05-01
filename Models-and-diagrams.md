@@ -30,3 +30,10 @@
 
 ***
 
+# Hierarchical model
+![hierarchical model](https://github.com/frantisekflachs/SDNAutomationSystem/blob/master/documentation/hierarchicky_vicevrstvy_model.png)
+
+
+***
+
+![virtual infrastructure](https://github.com/frantisekflachs/SDNAutomationSystem/blob/master/documentation/virtual_infrastructure.png)
