@@ -1,6 +1,6 @@
 # Topology tests overview
 
-Usage example ind the topology template:
+Usage example in the topology template:
 
     TopologyTests:
       - nc_tcp_2 5 10.0.0.100 10.0.0.101 10.0.0.1 True
