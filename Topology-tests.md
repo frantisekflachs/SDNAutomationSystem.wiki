@@ -14,6 +14,7 @@ Usage example in the topology template:
 |	nc_tcp_2	|	[wait] [client_IP] [server_IP] [hop_IP] [active]	|
 |	nc_udp_2	|	[wait] [client_IP] [server_IP] [hop_IP] [active]	|
 |	wget	|	[source_IP] [destinations_IP] [active]	|
+| ovs_rule | [switch_name] [OpenFlowVersion] [match_openflow_rule_part] [active] |
 
 ## SDN Controller tests
 |	Controller test	|	Test parameters	|
