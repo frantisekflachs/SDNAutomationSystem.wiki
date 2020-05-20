@@ -3,6 +3,6 @@ This project deals with the design and implementation of an automated system for
 The system is designed for network education academies to teach software-defined networks. For learning purposes, the system is designed to automatically run the required network controller, virtual network with defined parameters, including the OpenFlow protocol version, and to run a set of defined tests on a selected topology. After running the tests, the student receives feedback to correct or change the configuration.
 
 Virtual machine with the latest version of software is available on these links:
-* [part 1](https://webshare.cz/#/file/vgFlXuMjh0)
-* [part 2](https://webshare.cz/#/file/J4sj8YB5kC)
-* [part 3](https://webshare.cz/#/file/zROV0WQbvj)
+* [part 1](https://webshare.cz/#/file/1jX8q4KQu8)
+* [part 2](https://webshare.cz/#/file/aHI5t9hd5f)
+* [part 3](https://webshare.cz/#/file/iOWsaxvcPb)
